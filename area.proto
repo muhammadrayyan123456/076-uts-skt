@@ -1,0 +1,16 @@
+proto
+syntax = "proto3";
+package area;
+
+service AreaService {
+  rpc Square (SquareReq) returns (Res);
+  rpc Rectangle (RectReq) returns (Res);
+  rpc Triangle (TriReq) returns (Res);
+  rpc Circle (CircReq) returns (Res);
+}
+
+message SquareReq { double s = 1; }
+message RectReq { double p = 1; double l = 2; }
+message TriReq { double a = 1; double t = 2; }
+message CircReq { double r = 1; }
+message Res { double area = 1; }

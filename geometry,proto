@@ -1,0 +1,28 @@
+proto
+syntax = "proto3";
+
+package geometry;
+
+service GeometryService {
+    rpc HitungPersegi (PersegiRequest) returns (LuasResponse);
+    rpc HitungPersegiPanjang (HitungPersegiPanjangRequest) returns (LuasResponse);
+    rpc HitungSegitiga (SegitigaRequest) returns (LuasResponse);
+    rpc HitungLingkaran (LingkaranRequest) returns (LuasResponse);
+}
+message PersegiRequest {
+    double sisi = 1;
+}
+message PersegiPanjangRequest {
+double panjang = 1;
+double lebar = 2;
+}
+message SegitigaRequest {
+    double alas = 1;
+    double tinggi = 2;
+}
+message LingkaranRequest {
+    double jari2 = 1;
+}
+message LuasResponse {
+    double luas = 1;
+}
